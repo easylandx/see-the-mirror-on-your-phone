@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>See</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="See">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<meta name="description" content="See: the mirror on your phone. Ring light, zoom, freeze, snapshot and more. Free, no app store.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="See">
+<meta property="og:title" content="See – the mirror on your phone">
+<meta property="og:description" content="Ring light, zoom, freeze, snapshot and more. Open it, add it to your home screen, done.">
+<meta property="og:url" content="https://easylandx.github.io/see/">
+<meta property="og:image" content="https://easylandx.github.io/see/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="See, the mirror on your phone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="See – the mirror on your phone">
+<meta name="twitter:description" content="Ring light, zoom, freeze, snapshot and more.">
+<meta name="twitter:image" content="https://easylandx.github.io/see/og.png">
+<link rel="canonical" href="https://easylandx.github.io/see/">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+#phone{position:relative;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;-webkit-user-select:none;user-select:none}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:40px 32px;text-align:center;color:#fff;font-size:17px;line-height:1.4;z-index:6;background:#000}
+button{font-weight:600;font-size:17px;font-family:inherit;border:0;border-radius:30px;padding:14px 30px;background:#ffd200;color:#0a0a0c}
+@media (min-width:600px) and (min-height:600px){#phone{width:393px;height:min(852px,calc(100% - 48px));border-radius:52px;border:10px solid #111;box-shadow:0 30px 80px #000a}}
+#wa{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 32px);z-index:2;display:flex;align-items:center;justify-content:center;width:60px;height:60px;padding:0;border-radius:50%;background:#ffd200;color:#0a0a0c;text-decoration:none;box-shadow:0 6px 20px #0006}
+#wa:active,#snap:active,#add:active,#lang:active{filter:brightness(.85)}
+#snap{position:absolute;left:calc(50% - 102px);bottom:calc(env(safe-area-inset-bottom,0px) + 32px);z-index:2;width:60px;height:60px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffd200;color:#0a0a0c;box-shadow:0 6px 20px #0006;cursor:pointer}
+#add,#lang{position:absolute;top:calc(env(safe-area-inset-top,0px) + 24px);z-index:3;width:46px;height:46px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffd200;color:#0a0a0c;box-shadow:0 4px 14px #0006;cursor:pointer}
+#add{right:22px}
+#lang{left:22px;font-size:14px;font-weight:700}
+#how{position:absolute;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:7;display:none;padding:24px;border-radius:24px;background:#fff;color:#000;font-size:16px;line-height:1.5}
+#how h2{font-size:19px;margin-bottom:10px}
+#how ol{padding-left:22px;margin-bottom:18px}
+#how button{width:100%;background:#ffd200;color:#0a0a0c;border:2px solid #0a0a0c;cursor:pointer}
+#light{position:absolute;inset:0;z-index:1;pointer-events:none;border:0 solid #fff;border-radius:inherit;transition:border-width .25s}
+#light.on{border-width:calc(env(safe-area-inset-top,0px) + 80px) 36px calc(env(safe-area-inset-bottom,0px) + 80px)}
+#bar{position:absolute;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:2;display:flex;flex-direction:column;gap:12px;align-items:center}
+#zoom{width:100%;max-width:280px;height:32px;accent-color:#ffd200;filter:drop-shadow(0 1px 3px #000a)}
+#btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#btns button{padding:9px 13px;font-size:14px;box-shadow:0 4px 14px #0006;cursor:pointer}
+#btns button[aria-pressed="true"]{background:#0a0a0c;color:#ffd200;box-shadow:0 0 0 2px #ffd200,0 4px 14px #0006}
+#adjp{width:100%;max-width:300px;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:20px;background:#000a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:14px}
+#adjp label{display:flex;align-items:center;gap:10px}
+#adjp label span{width:84px}
+#adjp input{flex:1;min-width:0;accent-color:#ffd200}
+#adjp button{align-self:flex-end;padding:6px 14px;font-size:13px;cursor:pointer}
+#cmp{position:absolute;inset:0;z-index:2;pointer-events:none}
+#cmpimg{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+#cmph{position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;pointer-events:auto;touch-action:none;cursor:ew-resize}
+#cmph::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#ffd200;box-shadow:0 0 8px #0008}
+#cmph i{position:absolute;left:50%;top:40%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#ffd200;box-shadow:0 3px 10px #0007;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;color:#000}
+.tag{position:absolute;top:calc(env(safe-area-inset-top,0px) + 84px);padding:4px 11px;border-radius:12px;background:#0008;color:#fff;font-size:13px;font-weight:600}
+#cb{left:14px}#ca{right:14px}
+#cdn{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;font-size:170px;font-weight:700;color:#fff;text-shadow:0 4px 30px #000a;pointer-events:none}
+#prev{position:absolute;inset:0;z-index:6;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
+#pimg{max-width:100%;max-height:72%;border-radius:18px;object-fit:contain}
+#prev div{display:flex;gap:12px}
+#prev button{cursor:pointer}
+#pcl{background:#ffd200;color:#0a0a0c}
+#flash{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none}
+#flash.go{animation:fl .35s ease-out}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+#bar,#wa,#add,#snap,#lang{transition:opacity .4s,visibility .4s}
+.clean #bar,.clean #wa,.clean #add,.clean #snap,.clean #lang{opacity:0;visibility:hidden}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="phone">
+<video id="v" autoplay muted playsinline></video>
+<div id="light"></div>
+<div id="cmp" hidden><div id="cmpimg"></div><span class="tag" id="cb" data-i="before"></span><span class="tag" id="ca" data-i="after"></span><div id="cmph"><i>↔</i></div></div>
+<div id="bar">
+<div id="adjp" hidden>
+<label><span data-i="bright"></span><input id="br" type="range" min="0.6" max="1.8" step="0.01" value="1"></label>
+<label><span data-i="contrast"></span><input id="ct" type="range" min="0.7" max="1.6" step="0.01" value="1"></label>
+<button id="rs" data-i="reset"></button>
+</div>
+<input id="zoom" type="range" min="1" max="4" step="0.01" value="1" data-a="zoomA">
+<div id="btns"><button id="lt" aria-pressed="false" data-i="light"></button><button id="tone" hidden></button><button id="fr" aria-pressed="false"></button><button id="flip" aria-pressed="false" data-i="flip"></button><button id="adj" aria-pressed="false" data-i="adjust"></button><button id="tm" aria-pressed="false"></button><button id="cp" aria-pressed="false" data-i="compare"></button></div></div>
+<div id="msg"><p id="why"></p><button id="go" data-i="turnOn"></button></div>
+<button id="lang" aria-label="Language"></button>
+<button id="snap" data-a="snapA"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+<a id="wa" data-a="waA" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></a>
+<button id="add" data-a="addA"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
+<div id="cdn" hidden></div>
+<div id="prev" hidden><img id="pimg" alt=""><div><button id="psh" data-i="share"></button><button id="pcl" data-i="close"></button></div></div>
+<div id="flash"></div>
+<div id="how" role="dialog"><h2 data-i="installT"></h2><ol id="steps"></ol><button id="ok" data-i="gotIt"></button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const v=$('v'),msg=$('msg'),why=$('why'),phone=$('phone'),zoom=$('zoom'),how=$('how'),wa=$('wa'),add=$('add');
+const URL_='https://easylandx.github.io/see/';
+
+/* ---------- language: English / Spanish ---------- */
+const T={
+ en:{light:'Light',flip:'Flip',adjust:'Adjust',freeze:'Freeze',unfreeze:'Unfreeze',tone0:'White',tone1:'Warm',tone2:'Cool',
+  bright:'Brightness',contrast:'Contrast',reset:'Reset',timer:'Timer',compare:'Compare',before:'Before',after:'After',share:'Share',close:'Close',turnOn:'Turn on camera',
+  need:'See needs your front camera. Tap the button and choose Allow. If nothing happens, allow the camera for this site in Settings.',
+  installT:'Install See',gotIt:'Got it',zoomA:'Zoom',snapA:'Take a photo',waA:'Share on WhatsApp',addA:'Install See',
+  wa:'Try See, the mirror on your phone: ',
+  iosSteps:['Tap the <b>Share</b> button (square with an arrow). You may find it under <b>…</b>','Scroll down and tap <b>Add to Home Screen</b>','Tap <b>Add</b>'],
+  steps:['Open your browser’s menu','Choose <b>Install app</b> or <b>Add to Home screen</b>','Confirm']},
+ es:{light:'Luz',flip:'Voltear',adjust:'Ajustar',freeze:'Congelar',unfreeze:'Descongelar',tone0:'Blanca',tone1:'Cálida',tone2:'Fría',
+  bright:'Brillo',contrast:'Contraste',reset:'Restablecer',timer:'Timer',compare:'Comparar',before:'Antes',after:'Después',share:'Compartir',close:'Cerrar',turnOn:'Activar cámara',
+  need:'See necesita tu cámara frontal. Toca el botón y elige Permitir. Si no pasa nada, permite la cámara para este sitio en Ajustes.',
+  installT:'Instalar See',gotIt:'Entendido',zoomA:'Zoom',snapA:'Hacer una foto',waA:'Compartir por WhatsApp',addA:'Instalar See',
+  wa:'Prueba See, el espejo en tu móvil: ',
+  iosSteps:['Toca el botón <b>Compartir</b> (cuadrado con una flecha). Puede estar en <b>…</b>','Baja y toca <b>Añadir a pantalla de inicio</b>','Toca <b>Añadir</b>'],
+  steps:['Abre el menú de tu navegador','Elige <b>Instalar app</b> o <b>Añadir a pantalla de inicio</b>','Confirma']}
+};
+let lang=null;try{lang=localStorage.getItem('see-lang')}catch(e){}
+if(lang!=='en'&&lang!=='es')lang=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';
+const L=k=>T[lang][k];
+let whyKey=null,isFrozen=false,tn=0;const TM=[0,3,10];let ti=0;
+const installed=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=L(el.dataset.i));
+  document.querySelectorAll('[data-a]').forEach(el=>el.setAttribute('aria-label',L(el.dataset.a)));
+  $('lang').textContent=lang==='en'?'ES':'EN';
+  $('tone').textContent=L('tone'+tn);
+  $('tm').textContent=TM[ti]?TM[ti]+'s':L('timer');
+  $('fr').textContent=L(isFrozen?'unfreeze':'freeze');
+  if(whyKey)why.textContent=L(whyKey);
+  $('steps').innerHTML=(ios?L('iosSteps'):L('steps')).map(t=>'<li>'+t+'</li>').join('');
+  /* installed app: open WhatsApp itself; in Safari: WhatsApp's own link, which avoids the "Open in" alert */
+  wa.href=(installed?'whatsapp://send?text=':'https://wa.me/?text=')+encodeURIComponent(L('wa')+URL_);
+}
+$('lang').onclick=()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('see-lang',lang)}catch(e){}render()};
+if(installed)wa.removeAttribute('target');
+
+/* ---------- camera ---------- */
+let stream=null,busy=false;
+function show(key){whyKey=key;why.textContent=L(key);msg.style.display='flex'}
+async function start(){
+  if(busy)return;busy=true;
+  try{
+    if(stream)stream.getTracks().forEach(t=>t.stop());
+    stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1920},height:{ideal:1080}}});
+    v.srcObject=stream;await v.play();msg.style.display='none';whyKey=null;
+    try{await navigator.wakeLock.request('screen')}catch(e){}
+  }catch(e){show('need')}
+  busy=false;
+}
+$('go').onclick=start;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()});
+
+/* ---------- install: Android and desktop Chrome can prompt; iPhone only allows it by hand ---------- */
+let prompt_=null;
+add.hidden=installed;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
+addEventListener('appinstalled',()=>{add.hidden=true;how.style.display='none'});
+add.onclick=async()=>{if(prompt_){prompt_.prompt();prompt_=null}else how.style.display='block'};
+$('ok').onclick=()=>how.style.display='none';
+
+/* ---------- view: zoom, pan, flip ---------- */
+let z=1,px=0,py=0,mirror=true;
+try{mirror=localStorage.getItem('see-flip')!=='1'}catch(e){}
+function applyView(){
+  const mx=phone.clientWidth*(z-1)/2,my=phone.clientHeight*(z-1)/2;
+  px=Math.max(-mx,Math.min(mx,px));py=Math.max(-my,Math.min(my,py));
+  v.style.transform='translate('+px+'px,'+py+'px) scale('+(mirror?-z:z)+','+z+')';
+}
+function setZoom(n){z=Math.min(4,Math.max(1,n));zoom.value=z;if(z===1){px=0;py=0}applyView()}
+zoom.oninput=()=>setZoom(+zoom.value);
+$('flip').onclick=()=>{mirror=!mirror;$('flip').setAttribute('aria-pressed',!mirror);try{localStorage.setItem('see-flip',mirror?'0':'1')}catch(e){}applyView()};
+$('flip').setAttribute('aria-pressed',!mirror);
+applyView();
+
+/* one finger drags the picture when zoomed; two fingers pinch */
+const pts=new Map();let d0=0,z0=1,g=null;
+const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+phone.addEventListener('pointerdown',e=>{
+  if(e.target!==v)return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){d0=dist();z0=z;g=null}
+  else if(pts.size===1)g={x:e.clientX,y:e.clientY,px:px,py:py};
+});
+addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2&&d0)setZoom(z0*dist()/d0);
+  else if(pts.size===1&&g&&z>1){px=g.px+e.clientX-g.x;py=g.py+e.clientY-g.y;applyView()}
+});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{
+  pts.delete(e.pointerId);d0=0;
+  if(pts.size===1){const p=[...pts.values()][0];g={x:p.x,y:p.y,px:px,py:py}}else g=null;
+}));
+addEventListener('resize',applyView);
+
+/* ---------- ring light: white, warm, cool ---------- */
+const TONES=['#ffffff','#ffe2b8','#dcecff'];
+$('lt').onclick=()=>{const on=$('light').classList.toggle('on');$('lt').setAttribute('aria-pressed',on);$('tone').hidden=!on};
+$('tone').onclick=()=>{tn=(tn+1)%3;$('tone').textContent=L('tone'+tn);$('light').style.borderColor=TONES[tn]};
+
+/* ---------- brightness and contrast ---------- */
+let bri=1,con=1;
+function applyFilter(){v.style.filter=(bri===1&&con===1)?'':'brightness('+bri+') contrast('+con+')'}
+$('br').oninput=e=>{bri=+e.target.value;applyFilter()};
+$('ct').oninput=e=>{con=+e.target.value;applyFilter()};
+$('rs').onclick=()=>{bri=con=1;$('br').value=1;$('ct').value=1;applyFilter()};
+$('adj').onclick=()=>{const on=$('adjp').hidden;$('adjp').hidden=!on;$('adj').setAttribute('aria-pressed',on)};
+
+/* ---------- freeze ---------- */
+function frozen(on){isFrozen=on;$('fr').setAttribute('aria-pressed',on);$('fr').textContent=L(on?'unfreeze':'freeze')}
+$('fr').onclick=()=>{if(!stream)return;if(v.paused){v.play();frozen(false)}else{v.pause();frozen(true)}};
+v.addEventListener('playing',()=>frozen(false));
+
+/* ---------- snapshot: saves exactly what you see, then opens the share sheet ---------- */
+function shoot(){
+  if(!v.videoWidth)return null;
+  const cw=phone.clientWidth,ch=phone.clientHeight,s=Math.min(3,Math.max(1,1440/Math.max(cw,ch)));
+  const c=document.createElement('canvas');c.width=Math.round(cw*s);c.height=Math.round(ch*s);
+  const x=c.getContext('2d');
+  x.scale(s,s);
+  x.fillStyle='#000';x.fillRect(0,0,cw,ch);
+  const k=Math.max(cw/v.videoWidth,ch/v.videoHeight),dw=v.videoWidth*k,dh=v.videoHeight*k;
+  x.save();x.translate(cw/2+px,ch/2+py);x.scale(mirror?-z:z,z);x.drawImage(v,-dw/2,-dh/2,dw,dh);x.restore();
+  if(bri!==1||con!==1){ /* same maths as the CSS filter, done by hand because Safari canvases ignore filters */
+    const im=x.getImageData(0,0,c.width,c.height),d=im.data;
+    for(let i=0;i<d.length;i+=4)for(let j=0;j<3;j++){d[i+j]=Math.max(0,Math.min(255,(d[i+j]*bri-127.5)*con+127.5))}
+    x.putImageData(im,0,0);x.setTransform(s,0,0,s,0,0);
+  }
+  const lg=$('light');
+  if(lg.classList.contains('on')){
+    const cs=getComputedStyle(lg),t=parseFloat(cs.borderTopWidth),b=parseFloat(cs.borderBottomWidth),l=parseFloat(cs.borderLeftWidth),r=parseFloat(cs.borderRightWidth);
+    x.fillStyle=TONES[tn];x.fillRect(0,0,cw,t);x.fillRect(0,ch-b,cw,b);x.fillRect(0,t,l,ch-t-b);x.fillRect(cw-r,t,r,ch-t-b);
+  }
+  if(before){
+    const pr=phone.getBoundingClientRect(),w=cw*pos;
+    x.save();x.beginPath();x.rect(0,0,w,ch);x.clip();x.drawImage(before,0,0,cw,ch);x.restore();
+    x.fillStyle='#ffd200';x.fillRect(w-1.5,0,3,ch);
+    x.font='600 13px -apple-system,sans-serif';
+    ['cb','ca'].forEach(id=>{const r=$(id).getBoundingClientRect(),rx=r.left-pr.left,ry=r.top-pr.top;
+      x.fillStyle='rgba(0,0,0,.55)';x.beginPath();x.roundRect?x.roundRect(rx,ry,r.width,r.height,12):x.rect(rx,ry,r.width,r.height);x.fill();
+      x.fillStyle='#fff';x.fillText($(id).textContent,rx+11,ry+r.height*0.7)});
+  }
+  return c;
+}
+let lastBlob=null;
+async function out(blob){
+  const file=new File([blob],'see.jpg',{type:'image/jpeg'});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='see.jpg';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function snapNow(timed){
+  const c=shoot();if(!c)return;
+  const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  c.toBlob(blob=>{
+    if(!blob)return;
+    if(timed){ /* the share sheet needs a tap, so a timed photo waits on a preview */
+      lastBlob=blob;$('pimg').src=URL.createObjectURL(blob);$('prev').hidden=false;
+    }else out(blob);
+  },'image/jpeg',0.92);
+}
+$('psh').onclick=()=>{if(lastBlob)out(lastBlob)};
+$('pcl').onclick=()=>{$('prev').hidden=true;URL.revokeObjectURL($('pimg').src);lastBlob=null};
+
+/* ---------- self-timer: off, 3 s, 10 s; tap the camera button again to cancel ---------- */
+let cdT=null;
+$('tm').onclick=()=>{ti=(ti+1)%3;$('tm').setAttribute('aria-pressed',ti>0);render()};
+$('snap').onclick=()=>{
+  if(cdT){clearInterval(cdT);cdT=null;$('cdn').hidden=true;return}
+  const n=TM[ti];
+  if(!n){snapNow(false);return}
+  let k=n;$('cdn').textContent=k;$('cdn').hidden=false;
+  cdT=setInterval(()=>{k--;if(k<=0){clearInterval(cdT);cdT=null;$('cdn').hidden=true;snapNow(true)}else $('cdn').textContent=k},1000);
+};
+
+/* ---------- before and after: saves the current view, then splits the screen with the live picture ---------- */
+let before=null,pos=.5;
+function setPos(p){pos=Math.min(.95,Math.max(.05,p));$('cmpimg').style.clipPath='inset(0 '+(100-pos*100)+'% 0 0)';$('cmph').style.left=pos*100+'%'}
+$('cp').onclick=()=>{
+  if(before){before=null;$('cmp').hidden=true;$('cp').setAttribute('aria-pressed',false);return}
+  const c=shoot();if(!c)return;
+  before=c;c.style.cssText='width:100%;height:100%;display:block';
+  $('cmpimg').replaceChildren(c);setPos(.5);$('cmp').hidden=false;$('cp').setAttribute('aria-pressed',true);
+};
+let dragH=false;
+$('cmph').addEventListener('pointerdown',e=>{dragH=true;$('cmph').setPointerCapture(e.pointerId)});
+$('cmph').addEventListener('pointermove',e=>{if(!dragH)return;const r=phone.getBoundingClientRect();setPos((e.clientX-r.left)/r.width)});
+['pointerup','pointercancel'].forEach(t=>$('cmph').addEventListener(t,()=>{dragH=false}));
+
+/* ---------- clean view: controls fade after 4 s, any tap brings them back ---------- */
+let timer;
+function wake(){phone.classList.remove('clean');clearTimeout(timer);timer=setTimeout(()=>{if(msg.style.display!=='flex'&&how.style.display!=='block')phone.classList.add('clean');else wake()},4000)}
+['pointerdown','pointerup','input','keydown'].forEach(t=>addEventListener(t,wake));
+
+render();
+wake();
+start();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+</script></body></html>
